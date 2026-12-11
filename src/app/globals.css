@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
+/* Design preview: BOLD COLOR — cream base, ONE strong lead colour (coral),
+   oversized type, thick black contours, hard offset shadows (neo-brutalism light). */
 @theme {
-  --color-ink: #0b1220;
-  --color-muted: #4b5563;
-  --color-line: #e5e7eb;
-  --color-soft: #f5f7fb;
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-accent: #f59e0b;
+  --color-ink: #141414;
+  --color-muted: #57504a;
+  --color-line: #141414;
+  --color-soft: #ffefe0;
+  --color-surface: #ffffff;
+  --color-brand: #ff4b26;
+  --color-brand-dark: #d93614;
+  --color-accent: #ff4b26;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -16,10 +19,50 @@ html {
 }
 
 body {
-  background: #ffffff;
+  background: #fffaf2;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #ff4b26;
+  color: #ffffff;
+}
+
+/* Hard offset shadows — the signature of this theme. */
+.shadow-hard {
+  box-shadow: 7px 7px 0 0 #141414;
+}
+.shadow-hard-sm {
+  box-shadow: 4px 4px 0 0 #141414;
+}
+
+/* Pushable button: shadow shrinks on hover as the button "presses" down. */
+.btn-push {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.btn-push:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 #141414;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-pop {
+  animation: pop-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

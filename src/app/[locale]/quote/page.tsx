@@ -18,9 +18,9 @@ export default async function QuotePage({ params }: { params: Promise<{ locale: 
   const d = getDict(locale);
   return (
     <PageShell locale={locale} path="/quote">
-      <section className="bg-soft">
+      <section className="border-b-2 border-ink bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{d.quotePage.title}</h1>
+          <h1 className="animate-pop text-5xl font-black uppercase leading-[0.98] tracking-tight sm:text-6xl">{d.quotePage.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{d.quotePage.intro}</p>
         </div>
       </section>
