@@ -25,9 +25,9 @@ export function PageShell({
         {d.common.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b-2 border-ink bg-[#fffaf2]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link href={`/${locale}`} className="text-lg font-bold tracking-tight text-ink">
+          <Link href={`/${locale}`} className="text-2xl font-black uppercase tracking-tight text-ink">
             JACK<span className="text-brand"> Digital</span>
           </Link>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
@@ -45,7 +45,7 @@ export function PageShell({
             </Link>
             <Link
               href={`/${locale}/quote`}
-              className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white hover:bg-brand-dark"
+              className="btn-push rounded-full border-2 border-ink bg-brand px-4 py-2 font-bold text-white shadow-hard-sm"
             >
               {d.common.requestQuote}
             </Link>
@@ -64,7 +64,7 @@ export function PageShell({
 
       <main id="content">{children}</main>
 
-      <footer className="border-t border-line bg-soft">
+      <footer className="border-t-2 border-ink bg-soft">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
             <Link href={`/${locale}/services`} className="hover:text-ink">{d.nav.services}</Link>
@@ -94,7 +94,7 @@ export function PageShell({
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
-          className="fixed bottom-4 right-4 z-40 rounded-full bg-[#128c4a] px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#0f7a40]"
+          className="fixed bottom-4 right-4 z-40 btn-push rounded-full border-2 border-ink bg-[#128c4a] px-5 py-3 text-sm font-bold text-white shadow-hard-sm hover:bg-[#0f7a40]"
         >
           {d.common.whatsapp}
         </a>

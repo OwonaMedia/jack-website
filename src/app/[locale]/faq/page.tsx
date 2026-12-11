@@ -30,9 +30,9 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   return (
     <PageShell locale={locale} path="/faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-soft">
+      <section className="border-b-2 border-ink bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{d.faqPage.title}</h1>
+          <h1 className="animate-pop text-5xl font-black uppercase leading-[0.98] tracking-tight sm:text-6xl">{d.faqPage.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{d.faqPage.intro}</p>
         </div>
       </section>

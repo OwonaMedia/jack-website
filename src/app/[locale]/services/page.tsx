@@ -24,16 +24,16 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   ];
   return (
     <PageShell locale={locale} path="/services">
-      <section className="bg-soft">
+      <section className="border-b-2 border-ink bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
+          <h1 className="animate-pop text-5xl font-black uppercase leading-[0.98] tracking-tight sm:text-6xl">{p.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((c) => (
-            <article key={c.key} className="flex flex-col rounded-2xl border border-line p-6">
+            <article key={c.key} className="flex flex-col rounded-3xl border-2 border-ink bg-white p-6 shadow-hard transition duration-300 hover:-translate-y-1">
               <h2 className="text-xl font-semibold">{c.title}</h2>
               <p className="mt-2 flex-1 text-muted">{c.text}</p>
               <Link href={`/${locale}/services/${c.href}`} className="mt-4 font-semibold text-brand hover:underline">
@@ -52,7 +52,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           ))}
         </ul>
         <div className="mt-12">
-          <Link href={`/${locale}/quote`} className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${locale}/quote`} className="inline-flex btn-push inline-flex items-center justify-center rounded-full border-2 border-ink bg-brand px-7 py-3.5 font-bold text-white shadow-hard-sm">
             {d.common.requestQuote}
           </Link>
         </div>

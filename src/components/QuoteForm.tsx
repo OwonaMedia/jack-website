@@ -7,7 +7,7 @@ import { siteConfig, whatsappLink } from "@/config/site";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; notConfigured: boolean };
 
 const inputCls =
-  "mt-1 w-full rounded-lg border border-line px-3 py-2 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
+  "mt-1 w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2.5 font-medium text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
 const labelCls = "block text-sm font-medium";
 
 export function QuoteForm({ dict }: { dict: Dict }) {
@@ -40,9 +40,9 @@ export function QuoteForm({ dict }: { dict: Dict }) {
 
   if (status.kind === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-green-200 bg-green-50 p-6">
-        <h2 className="text-xl font-semibold text-green-900">{q.successTitle}</h2>
-        <p className="mt-2 text-green-900/80">{q.successText}</p>
+      <div role="status" className="rounded-3xl border-2 border-ink bg-green-200 p-6 shadow-hard-sm">
+        <h2 className="text-xl font-black uppercase text-green-950">{q.successTitle}</h2>
+        <p className="mt-2 font-medium text-green-950/80">{q.successText}</p>
         {wa ? (
           <p className="mt-4">
             <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
@@ -55,7 +55,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="rounded-2xl border border-line p-6">
+    <form onSubmit={onSubmit} noValidate={false} className="rounded-3xl border-2 border-ink bg-white p-6 shadow-hard transition duration-300 hover:-translate-y-1">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="qf-name" className={labelCls}>{q.name} *</label>
@@ -111,7 +111,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
       </div>
 
       {status.kind === "error" ? (
-        <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+        <div role="alert" className="mt-6 rounded-2xl border-2 border-ink bg-red-200 p-4 text-sm font-medium text-red-950">
           <p className="font-semibold">{q.errorTitle}</p>
           <p className="mt-1">{status.notConfigured ? q.notConfiguredText : q.errorText}</p>
           <p className="mt-3 flex flex-wrap gap-4">
@@ -126,7 +126,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
               </a>
             ) : null}
           </p>
-          <p className="mt-2 text-red-900/70">{q.alternativeNote}</p>
+          <p className="mt-2 text-red-950/70">{q.alternativeNote}</p>
         </div>
       ) : null}
 
@@ -134,7 +134,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
         <button
           type="submit"
           disabled={status.kind === "sending"}
-          className="rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
+          className="btn-push rounded-full border-2 border-ink bg-brand px-7 py-3.5 font-bold text-white shadow-hard-sm disabled:opacity-60"
         >
           {status.kind === "sending" ? q.sending : q.submit}
         </button>
