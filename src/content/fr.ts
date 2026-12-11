@@ -410,5 +410,6 @@ export const fr: Dict = {
     rights: "Tous droits réservés.",
     privacy: "Confidentialité",
     terms: "Conditions",
+    builtBy: "Créé par",
   },
 };
