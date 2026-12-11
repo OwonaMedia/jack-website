@@ -7,7 +7,7 @@ import { siteConfig, whatsappLink } from "@/config/site";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; notConfigured: boolean };
 
 const inputCls =
-  "mt-1 w-full rounded-lg border border-line px-3 py-2 text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
+  "mt-1 w-full rounded-xl border border-line bg-panel px-3 py-2 text-ink placeholder:text-muted/60 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
 const labelCls = "block text-sm font-medium";
 
 export function QuoteForm({ dict }: { dict: Dict }) {
@@ -40,9 +40,9 @@ export function QuoteForm({ dict }: { dict: Dict }) {
 
   if (status.kind === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-green-200 bg-green-50 p-6">
-        <h2 className="text-xl font-semibold text-green-900">{q.successTitle}</h2>
-        <p className="mt-2 text-green-900/80">{q.successText}</p>
+      <div role="status" className="rounded-[28px] border border-[#1d5c38] bg-[#0c2417] p-6">
+        <h2 className="text-xl font-semibold text-[#7ee2a8]">{q.successTitle}</h2>
+        <p className="mt-2 text-[#a7d8bc]">{q.successText}</p>
         {wa ? (
           <p className="mt-4">
             <a href={wa} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
@@ -55,7 +55,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="rounded-2xl border border-line p-6">
+    <form onSubmit={onSubmit} noValidate={false} className="rounded-[28px] border border-line bg-bg2 p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="qf-name" className={labelCls}>{q.name} *</label>
@@ -111,7 +111,7 @@ export function QuoteForm({ dict }: { dict: Dict }) {
       </div>
 
       {status.kind === "error" ? (
-        <div role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+        <div role="alert" className="mt-6 rounded-xl border border-[#6e2430] bg-[#2a0e13] p-4 text-sm text-[#ffb3ba]">
           <p className="font-semibold">{q.errorTitle}</p>
           <p className="mt-1">{status.notConfigured ? q.notConfiguredText : q.errorText}</p>
           <p className="mt-3 flex flex-wrap gap-4">

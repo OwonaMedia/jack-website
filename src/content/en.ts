@@ -41,6 +41,7 @@ export const en = {
     skipToContent: "Skip to content",
     switchTo: "Français",
     switchLabel: "Switch to French",
+    scrollHint: "Scroll",
     comingSoon: "More pages are being added.",
   },
   hero: {
@@ -123,6 +124,40 @@ export const en = {
   cta: {
     title: "Ready to take your business online?",
     text: "Tell us about your project. You will receive a clear offer.",
+  },
+  cinema: {
+    swapLines: [
+      { lead: "Websites that ", accent: "win customers." },
+      { lead: "Automation that ", accent: "saves hours every week." },
+      { lead: "AI that ", accent: "answers in seconds." },
+    ],
+    zoom: {
+      line1: "More customers.",
+      grad: "Less manual work.",
+      sub: "Websites, automation and AI — built for businesses in Cameroon, in English and French.",
+    },
+    manifest:
+      "We build fast, clear websites and smart automation for companies in Cameroon. You win more customers, lose less time on repeated work, and always know what you pay. Technology that is clear, reliable and affordable — that is what we deliver.",
+    megaKicker: "What we do",
+    megaTitle: "Three services. One goal.",
+    megaWords: ["Websites.", "Automation.", "AI."],
+    spotlightTag: "Service",
+    specsKicker: "Packages",
+    specsTitle: "Clear prices. In FCFA.",
+    specsNote: "One-time payment · or a monthly subscription with service included.",
+    statsKicker: "In numbers",
+    statsTitle: "Clear. From the start.",
+    stats: [
+      { value: 4, label: "Website packages" },
+      { value: 3, label: "Services that work together" },
+      { value: 2, label: "Languages: English & French" },
+      { value: 12, label: "Months minimum subscription term" },
+    ],
+    statement: {
+      line1: "Technology that",
+      grad: "works for you.",
+      text: "Benefit before technology: more customers, less manual work, faster answers — explained in writing before you pay anything.",
+    },
   },
   pricingPage: {
     title: "Simple, transparent prices",

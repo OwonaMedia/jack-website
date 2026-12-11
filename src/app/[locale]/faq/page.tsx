@@ -30,13 +30,13 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   return (
     <PageShell locale={locale} path="/faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{d.faqPage.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{d.faqPage.intro}</p>
+      <section className="overflow-hidden px-6 pb-6 pt-[72px]">
+        <div className="mx-auto max-w-[1100px]" data-scroll="fly-up">
+          <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{d.faqPage.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(17px,2.2vw,22px)] leading-relaxed text-muted">{d.faqPage.intro}</p>
         </div>
       </section>
-      <section className="mx-auto max-w-3xl px-4 py-14">
+      <section className="mx-auto max-w-3xl px-6 py-14">
         <div className="divide-y divide-line border-y border-line">
           {items.map((f) => (
             <details key={f.q} className="py-4">

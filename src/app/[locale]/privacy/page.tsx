@@ -18,10 +18,10 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const p = d.privacyPage;
   return (
     <PageShell locale={locale} path="/privacy">
-      <section className="mx-auto max-w-3xl px-4 py-14">
-        <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
+      <section className="mx-auto max-w-3xl px-6 py-14">
+        <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{p.title}</h1>
         <p className="mt-3 text-sm text-muted">{d.legal.lastUpdated}</p>
-        <p role="note" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <p role="note" className="mt-6 rounded-[18px] border border-[#6e4a12] bg-[#2a1c05] p-4 text-sm text-[#ffd9a0]">
           {d.legal.draftNotice}
         </p>
         {p.sections.map((s) => (

@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
+/* Nova design system (Apple-style, black) — transferred from the Nova draft.
+   Legacy token names (ink/soft/brand/line) are kept as aliases so all pages
+   inherit the dark theme. */
 @theme {
-  --color-ink: #0b1220;
-  --color-muted: #4b5563;
-  --color-line: #e5e7eb;
-  --color-soft: #f5f7fb;
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-accent: #f59e0b;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-bg: #000000;
+  --color-bg2: #0b0b0f;
+  --color-panel: #131316;
+  --color-ink: #f5f5f7;
+  --color-text: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-line: #26262b;
+  --color-soft: #0b0b0f;
+  --color-brand: #2997ff;
+  --color-brand-dark: #0071e3;
+  --color-accent: #f56300;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {
@@ -16,18 +23,179 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-ink);
+  background: #000;
+  color: #f5f5f7;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
+::selection {
+  background: #2997ff;
+  color: #fff;
+}
+
+/* ---------- Nova utilities ---------- */
+.nova-grad {
+  background: linear-gradient(90deg, #f56300, #ff2d92, #7d7aff, #2997ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nova-grad-warm {
+  background: linear-gradient(90deg, #ff9f0a, #ff375f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nova-grad-cool {
+  background: linear-gradient(90deg, #30d158, #64d2ff, #7d7aff, #ff375f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn-nova {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 980px;
+  background: #2997ff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+}
+.btn-nova:hover {
+  background: #0071e3;
+  transform: scale(1.04);
+}
+.btn-ghost {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 980px;
+  border: 1px solid #3a3a40;
+  color: #f5f5f7;
+  font-size: 16px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s;
+}
+.btn-ghost:hover {
+  border-color: #2997ff;
+  transform: scale(1.04);
+}
+.nova-card {
+  background: #0b0b0f;
+  border: 1px solid #232328;
+  border-radius: 28px;
+}
+.kicker {
+  color: #f56300;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+/* Fixed Nova nav: 48px, shrinks to 40px when scrolled (class set by Cinema). */
+.nova-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 48px;
+  background: rgba(22, 22, 23, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nova-nav.is-scrolled {
+  height: 40px;
+}
+
+/* ---------- Scroll cinema ---------- */
+[data-scroll] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.cinema-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.swap-line {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.zoom-title {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.zoom-sub {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.words-p .w {
+  opacity: 0.13;
+}
+.mega {
+  font-size: clamp(54px, 11.5vw, 158px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+.mega.small {
+  font-size: clamp(44px, 8.5vw, 112px);
+}
+.mega.stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(245, 245, 247, 0.8);
+}
+@media (max-width: 700px) {
+  .mega {
+    white-space: normal;
+  }
+}
+.scroll-hint {
+  animation: nova-bob 2s infinite;
+}
+@keyframes nova-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+.hero-visual {
+  background: linear-gradient(135deg, #f56300, #ff2d92, #7d7aff, #2997ff);
+  will-change: transform, opacity;
+}
+
+/* ---------- Reduced motion: everything visible, no cinema ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+  [data-scroll] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-hero], [data-swap], [data-zoom], [data-words] {
+    height: auto !important;
+  }
+  .cinema-sticky {
+    position: static !important;
+    height: auto !important;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .swap-line, .zoom-title, .zoom-sub {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .swap-line {
+    position: static !important;
+    margin-bottom: 24px;
+  }
+  .words-p .w {
+    opacity: 1 !important;
   }
 }

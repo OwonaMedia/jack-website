@@ -18,13 +18,13 @@ export default async function QuotePage({ params }: { params: Promise<{ locale: 
   const d = getDict(locale);
   return (
     <PageShell locale={locale} path="/quote">
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{d.quotePage.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{d.quotePage.intro}</p>
+      <section className="overflow-hidden px-6 pb-6 pt-[72px]">
+        <div className="mx-auto max-w-[1100px]" data-scroll="fly-up">
+          <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{d.quotePage.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(17px,2.2vw,22px)] leading-relaxed text-muted">{d.quotePage.intro}</p>
         </div>
       </section>
-      <section className="mx-auto max-w-3xl px-4 py-14">
+      <section className="mx-auto max-w-3xl px-6 py-14">
         <QuoteForm dict={d} />
       </section>
     </PageShell>

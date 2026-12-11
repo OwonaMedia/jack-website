@@ -19,13 +19,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const p = d.aboutPage;
   return (
     <PageShell locale={locale} path="/about">
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
+      <section className="overflow-hidden px-6 pb-6 pt-[72px]">
+        <div className="mx-auto max-w-[1100px]" data-scroll="fly-up">
+          <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{p.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(17px,2.2vw,22px)] leading-relaxed text-muted">{p.intro}</p>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="mx-auto max-w-[1100px] px-6 py-14">
         <div className="max-w-3xl space-y-4 text-muted">
           {p.paragraphs.map((para) => (
             <p key={para.slice(0, 40)}>{para}</p>
@@ -34,14 +34,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <h2 className="mt-14 text-2xl font-bold">{p.valuesTitle}</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {p.values.map((v) => (
-            <li key={v.title} className="rounded-2xl border border-line p-6">
+            <li key={v.title} className="nova-card p-[30px]">
               <h3 className="font-semibold">{v.title}</h3>
               <p className="mt-2 text-sm text-muted">{v.text}</p>
             </li>
           ))}
         </ul>
         <div className="mt-12">
-          <Link href={`/${locale}/quote`} className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${locale}/quote`} className="btn-nova">
             {d.common.requestQuote}
           </Link>
         </div>

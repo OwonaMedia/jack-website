@@ -36,14 +36,14 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
   return (
     <PageShell locale={locale} path="/pricing">
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
+      <section className="overflow-hidden px-6 pb-6 pt-[72px]">
+        <div className="mx-auto max-w-[1100px]" data-scroll="fly-up">
+          <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{p.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(17px,2.2vw,22px)] leading-relaxed text-muted">{p.intro}</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="mx-auto max-w-[1100px] px-6 py-14">
         <h2 className="text-2xl font-bold">{p.subscriptionTitle}</h2>
         <p className="mt-2 max-w-2xl text-muted">{p.subscriptionText}</p>
         <div className="mt-6">
@@ -57,17 +57,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-line p-6">
+          <article className="nova-card p-[30px]">
             <h2 className="text-xl font-semibold">{p.customTitle}</h2>
             <p className="mt-2 text-muted">{p.customText}</p>
             <Link
               href={`/${locale}/quote`}
-              className="mt-4 inline-flex rounded-lg bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-dark"
+              className="btn-nova mt-4 !px-5 !py-2 text-sm font-semibold"
             >
               {d.common.requestQuote}
             </Link>
           </article>
-          <article className="rounded-2xl border border-line p-6">
+          <article className="nova-card p-[30px]">
             <h2 className="text-xl font-semibold">{p.automationTitle}</h2>
             <p className="mt-2 text-muted">{p.automationText}</p>
             <ul className="mt-3 space-y-2 text-sm">
