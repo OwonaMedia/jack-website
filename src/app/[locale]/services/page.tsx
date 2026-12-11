@@ -24,16 +24,16 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
   ];
   return (
     <PageShell locale={locale} path="/services">
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
+      <section className="overflow-hidden px-6 pb-6 pt-[72px]">
+        <div className="mx-auto max-w-[1100px]" data-scroll="fly-up">
+          <h1 className="text-[clamp(38px,6vw,72px)] font-bold leading-[1.02] tracking-[-0.03em]">{p.title}</h1>
+          <p className="mt-5 max-w-2xl text-[clamp(17px,2.2vw,22px)] leading-relaxed text-muted">{p.intro}</p>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-4 py-14">
+      <section className="mx-auto max-w-[1100px] px-6 py-14">
         <div className="grid gap-6 md:grid-cols-3">
           {cards.map((c) => (
-            <article key={c.key} className="flex flex-col rounded-2xl border border-line p-6">
+            <article key={c.key} className="flex flex-col nova-card p-[30px]">
               <h2 className="text-xl font-semibold">{c.title}</h2>
               <p className="mt-2 flex-1 text-muted">{c.text}</p>
               <Link href={`/${locale}/services/${c.href}`} className="mt-4 font-semibold text-brand hover:underline">
@@ -52,7 +52,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
           ))}
         </ul>
         <div className="mt-12">
-          <Link href={`/${locale}/quote`} className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${locale}/quote`} className="btn-nova">
             {d.common.requestQuote}
           </Link>
         </div>
