@@ -30,12 +30,24 @@ export function PageShell({
           <Link href={`/${locale}`} className="text-lg font-bold tracking-tight text-ink">
             JACK<span className="text-brand"> Digital</span>
           </Link>
-          <nav aria-label="Main" className="flex items-center gap-4 text-sm font-medium sm:gap-6">
-            <Link href={`/${locale}`} className="text-muted hover:text-ink">
-              {d.nav.home}
+          <nav aria-label="Main" className="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
+            <Link href={`/${locale}/services`} className="hidden text-muted hover:text-ink sm:inline">
+              {d.nav.services}
             </Link>
             <Link href={`/${locale}/pricing`} className="text-muted hover:text-ink">
               {d.nav.pricing}
+            </Link>
+            <Link href={`/${locale}/about`} className="hidden text-muted hover:text-ink md:inline">
+              {d.nav.about}
+            </Link>
+            <Link href={`/${locale}/contact`} className="hidden text-muted hover:text-ink sm:inline">
+              {d.nav.contact}
+            </Link>
+            <Link
+              href={`/${locale}/quote`}
+              className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white hover:bg-brand-dark"
+            >
+              {d.common.requestQuote}
             </Link>
             <Link
               href={`/${other}${path}`}
@@ -53,16 +65,27 @@ export function PageShell({
       <main id="content">{children}</main>
 
       <footer className="border-t border-line bg-soft">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{d.footer.tagline}</p>
-          <p>
-            {siteConfig.contactEmail ? (
-              <a href={`mailto:${siteConfig.contactEmail}`} className="mr-4 text-brand hover:underline">
-                {siteConfig.contactEmail}
-              </a>
-            ) : null}
-            © {new Date().getFullYear()} {siteConfig.name}. {d.footer.rights}
-          </p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
+            <Link href={`/${locale}/services`} className="hover:text-ink">{d.nav.services}</Link>
+            <Link href={`/${locale}/pricing`} className="hover:text-ink">{d.nav.pricing}</Link>
+            <Link href={`/${locale}/about`} className="hover:text-ink">{d.nav.about}</Link>
+            <Link href={`/${locale}/faq`} className="hover:text-ink">{d.nav.faq}</Link>
+            <Link href={`/${locale}/contact`} className="hover:text-ink">{d.nav.contact}</Link>
+            <Link href={`/${locale}/privacy`} className="hover:text-ink">{d.footer.privacy}</Link>
+            <Link href={`/${locale}/terms`} className="hover:text-ink">{d.footer.terms}</Link>
+          </nav>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>{d.footer.tagline}</p>
+            <p>
+              {siteConfig.contactEmail ? (
+                <a href={`mailto:${siteConfig.contactEmail}`} className="mr-4 text-brand hover:underline">
+                  {siteConfig.contactEmail}
+                </a>
+              ) : null}
+              © {new Date().getFullYear()} {siteConfig.name}. {d.footer.rights}
+            </p>
+          </div>
         </div>
       </footer>
 

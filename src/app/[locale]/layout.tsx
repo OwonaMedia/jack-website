@@ -22,9 +22,25 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+    areaServed: "CM",
+    makesOffer: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Websites & Digital Solutions" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Automation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Solutions" } },
+    ],
+  };
   return (
     <html lang={isLocale(locale) ? locale : "en"}>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }

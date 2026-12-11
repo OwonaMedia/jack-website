@@ -22,8 +22,19 @@ Build check: `npm run typecheck && npm run build`.
 - `docs/operator-guide.md` how to change prices, texts and contact data
 
 ## Status
-Done: concept, scaffold, Home, Pricing, robots, sitemap, hreflang.
-Next: Services pages, quote/contact forms with storage, About, FAQ, legal pages, structured data, QA.
+Done: concept, scaffold, Home, Pricing, Services (overview, Websites, Business
+Automation, AI Solutions), quote form with server validation + honeypot
+(`/api/quote`, delivery only via `QUOTE_WEBHOOK_URL`; without a configured
+delivery channel the form shows direct contact alternatives instead of a fake
+success), Contact, About, FAQ (+ FAQ schema), Privacy, Terms, Organization
+structured data, Open Graph, robots, sitemap, hreflang.
+⚖️ Privacy and Terms are DRAFTS and must be reviewed by a lawyer for DE/EU
+and Cameroon before they are treated as final.
+Open: WhatsApp number and contact e-mail are still empty (buttons hidden),
+quote delivery webhook not yet configured.
 
 ## Deployment
-GitHub `OwonaMedia/jack-website` → Vercel project `jack-website`. Every push to `main` deploys. Domain `jack.owona.de` via CNAME at the DNS provider.
+Production: own Coolify app "jack" on the OwonaMedia Contabo server
+(standalone app, NOT a tenant portal), domain `jack.owona.de` via A record
+at the DNS provider (goneo) to the server. The Vercel project `jack-website`
+remains untouched as a fallback and is no longer the deployment target.

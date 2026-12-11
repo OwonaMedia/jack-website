@@ -24,7 +24,7 @@ export function PricingCards({ locale, mode }: { locale: Locale; mode: "monthly"
             ))}
           </ul>
           <Link
-            href={`/${locale}#quote`}
+            href={`/${locale}/quote`}
             className="mt-6 inline-flex justify-center rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white"
           >
             {d.common.requestQuote}

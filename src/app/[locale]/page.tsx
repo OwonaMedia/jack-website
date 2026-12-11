@@ -50,7 +50,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">{d.hero.subtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={`/${locale}#quote`} className={primaryBtn}>
+            <Link href={`/${locale}/quote`} className={primaryBtn}>
               {d.hero.ctaPrimary}
             </Link>
             <Link href={`/${locale}/pricing`} className={secondaryBtn}>
