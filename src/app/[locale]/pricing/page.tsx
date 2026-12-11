@@ -61,7 +61,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             <h2 className="text-xl font-semibold">{p.customTitle}</h2>
             <p className="mt-2 text-muted">{p.customText}</p>
             <Link
-              href={`/${locale}#quote`}
+              href={`/${locale}/quote`}
               className="mt-4 inline-flex rounded-lg bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-dark"
             >
               {d.common.requestQuote}
