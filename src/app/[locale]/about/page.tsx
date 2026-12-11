@@ -19,9 +19,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const p = d.aboutPage;
   return (
     <PageShell locale={locale} path="/about">
-      <section className="bg-soft">
+      <section className="hero-glow bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
+          <h1 className="animate-rise text-5xl font-black tracking-tight sm:text-6xl">{p.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
         </div>
       </section>
@@ -34,14 +34,14 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <h2 className="mt-14 text-2xl font-bold">{p.valuesTitle}</h2>
         <ul className="mt-6 grid gap-6 sm:grid-cols-2">
           {p.values.map((v) => (
-            <li key={v.title} className="rounded-2xl border border-line p-6">
+            <li key={v.title} className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
               <h3 className="font-semibold">{v.title}</h3>
               <p className="mt-2 text-sm text-muted">{v.text}</p>
             </li>
           ))}
         </ul>
         <div className="mt-12">
-          <Link href={`/${locale}/quote`} className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          <Link href={`/${locale}/quote`} className="inline-flex rounded-full bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-[0_12px_38px_-10px_rgba(99,102,241,0.9)] transition hover:opacity-90">
             {d.common.requestQuote}
           </Link>
         </div>

@@ -6,10 +6,25 @@ export function PricingCards({ locale, mode }: { locale: Locale; mode: "monthly"
   const d = getDict(locale);
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {packages.map((p) => (
-        <li key={p.id} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm">
+      {packages.map((p) => {
+        const featured = p.id === "business";
+        return (
+        <li
+          key={p.id}
+          className={`relative flex flex-col rounded-2xl p-6 transition duration-300 ${
+            featured
+              ? "bg-surface shadow-[0_0_0_1.5px_rgba(167,139,250,0.75),0_28px_70px_-24px_rgba(124,58,237,0.65)] lg:-translate-y-2"
+              : "glass hover:border-brand/50 hover:shadow-[0_0_44px_-10px_rgba(99,102,241,0.45)]"
+          }`}
+        >
+          {featured ? (
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#a855f7]"
+            />
+          ) : null}
           <h3 className="text-lg font-semibold">{p.name[locale]}</h3>
-          <p className="mt-3 text-2xl font-bold text-brand">
+          <p className={`mt-3 text-3xl font-extrabold ${featured ? "grad-text" : "text-brand"}`}>
             {formatFcfa(mode === "monthly" ? p.monthly : p.oneTime, locale)}
           </p>
           <p className="text-sm text-muted">
@@ -25,12 +40,17 @@ export function PricingCards({ locale, mode }: { locale: Locale; mode: "monthly"
           </ul>
           <Link
             href={`/${locale}/quote`}
-            className="mt-6 inline-flex justify-center rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white"
+            className={`mt-6 inline-flex justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition ${
+              featured
+                ? "bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] text-white shadow-[0_10px_30px_-8px_rgba(99,102,241,0.9)] hover:opacity-90"
+                : "border border-brand text-brand hover:bg-brand hover:text-white"
+            }`}
           >
             {d.common.requestQuote}
           </Link>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
