@@ -408,6 +408,7 @@ export const en = {
     rights: "All rights reserved.",
     privacy: "Privacy",
     terms: "Terms",
+    builtBy: "Built by",
   },
 };
 

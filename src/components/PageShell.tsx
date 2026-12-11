@@ -96,6 +96,12 @@ export function PageShell({
             ) : null}
           </nav>
         </div>
+        <p className="mx-auto mt-4 max-w-[1100px]">
+          {d.footer.builtBy}{" "}
+          <a href="https://owona.de" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            Owona Media
+          </a>
+        </p>
       </footer>
 
       {wa ? (
