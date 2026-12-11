@@ -7,9 +7,9 @@ export function PricingCards({ locale, mode }: { locale: Locale; mode: "monthly"
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {packages.map((p) => (
-        <li key={p.id} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm">
+        <li key={p.id} className="nova-card flex flex-col p-6">
           <h3 className="text-lg font-semibold">{p.name[locale]}</h3>
-          <p className="mt-3 text-2xl font-bold text-brand">
+          <p className="nova-grad mt-3 text-[26px] font-bold tracking-tight">
             {formatFcfa(mode === "monthly" ? p.monthly : p.oneTime, locale)}
           </p>
           <p className="text-sm text-muted">
@@ -23,10 +23,7 @@ export function PricingCards({ locale, mode }: { locale: Locale; mode: "monthly"
               </li>
             ))}
           </ul>
-          <Link
-            href={`/${locale}/quote`}
-            className="mt-6 inline-flex justify-center rounded-lg border border-brand px-4 py-2 text-sm font-semibold text-brand hover:bg-brand hover:text-white"
-          >
+          <Link href={`/${locale}/quote`} className="btn-nova mt-6 !px-4 !py-2 text-center text-sm font-semibold">
             {d.common.requestQuote}
           </Link>
         </li>
