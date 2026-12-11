@@ -43,6 +43,7 @@ export const fr: Dict = {
     skipToContent: "Aller au contenu",
     switchTo: "English",
     switchLabel: "Passer en anglais",
+    scrollHint: "Défiler",
     comingSoon: "D'autres pages seront bientôt ajoutées.",
   },
   hero: {
@@ -125,6 +126,40 @@ export const fr: Dict = {
   cta: {
     title: "Prêt à mettre votre entreprise en ligne ?",
     text: "Parlez-nous de votre projet. Vous recevrez une offre claire.",
+  },
+  cinema: {
+    swapLines: [
+      { lead: "Des sites web qui ", accent: "gagnent des clients." },
+      { lead: "Une automatisation qui ", accent: "fait gagner des heures." },
+      { lead: "Une IA qui ", accent: "répond en quelques secondes." },
+    ],
+    zoom: {
+      line1: "Plus de clients.",
+      grad: "Moins de travail manuel.",
+      sub: "Sites web, automatisation et IA — pensés pour les entreprises au Cameroun, en anglais et en français.",
+    },
+    manifest:
+      "Nous créons des sites web rapides et clairs et des automatisations intelligentes pour les entreprises au Cameroun. Vous gagnez plus de clients, perdez moins de temps en tâches répétitives et savez toujours ce que vous payez. Une technologie claire, fiable et abordable — c'est ce que nous livrons.",
+    megaKicker: "Ce que nous faisons",
+    megaTitle: "Trois services. Un objectif.",
+    megaWords: ["Sites web.", "Automatisation.", "IA."],
+    spotlightTag: "Service",
+    specsKicker: "Forfaits",
+    specsTitle: "Des prix clairs. En FCFA.",
+    specsNote: "Paiement unique · ou abonnement mensuel, service inclus.",
+    statsKicker: "En chiffres",
+    statsTitle: "Clair. Dès le départ.",
+    stats: [
+      { value: 4, label: "Forfaits de site web" },
+      { value: 3, label: "Services qui travaillent ensemble" },
+      { value: 2, label: "Langues : anglais et français" },
+      { value: 12, label: "Mois d'engagement minimum (abonnement)" },
+    ],
+    statement: {
+      line1: "Une technologie qui",
+      grad: "travaille pour vous.",
+      text: "Le bénéfice avant la technologie : plus de clients, moins de travail manuel, des réponses plus rapides — expliqué par écrit avant que vous ne payiez quoi que ce soit.",
+    },
   },
   pricingPage: {
     title: "Des prix simples et transparents",
