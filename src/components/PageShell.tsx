@@ -20,14 +20,14 @@ export function PageShell({
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:shadow"
       >
         {d.common.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-[#05070d]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link href={`/${locale}`} className="text-lg font-bold tracking-tight text-ink">
+          <Link href={`/${locale}`} className="text-xl font-extrabold tracking-tight text-ink">
             JACK<span className="text-brand"> Digital</span>
           </Link>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
@@ -45,7 +45,7 @@ export function PageShell({
             </Link>
             <Link
               href={`/${locale}/quote`}
-              className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-white hover:bg-brand-dark"
+              className="rounded-full bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-4 py-2 font-semibold text-white shadow-[0_8px_28px_-8px_rgba(99,102,241,0.9)] transition hover:opacity-90"
             >
               {d.common.requestQuote}
             </Link>
@@ -64,7 +64,7 @@ export function PageShell({
 
       <main id="content">{children}</main>
 
-      <footer className="border-t border-line bg-soft">
+      <footer className="border-t border-line/70 bg-soft">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted">
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2 font-medium">
             <Link href={`/${locale}/services`} className="hover:text-ink">{d.nav.services}</Link>

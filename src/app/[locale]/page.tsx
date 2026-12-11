@@ -26,9 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const primaryBtn =
-  "inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark";
+  "inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-[0_12px_38px_-10px_rgba(99,102,241,0.9)] transition duration-300 hover:opacity-90 hover:shadow-[0_16px_44px_-8px_rgba(139,92,246,0.8)]";
 const secondaryBtn =
-  "inline-flex items-center justify-center rounded-lg border border-line bg-white px-6 py-3 font-semibold text-ink hover:border-brand hover:text-brand";
+  "inline-flex items-center justify-center rounded-full border border-line bg-white/5 px-7 py-3.5 font-semibold text-ink backdrop-blur transition duration-300 hover:border-brand hover:text-brand";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -39,16 +39,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <PageShell locale={locale} path="">
       {/* Hero */}
-      <section className="bg-soft">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+      <section className="hero-glow bg-soft">
+        <div className="animate-rise mx-auto max-w-6xl px-4 py-20 sm:py-28">
+          <h1 className="max-w-4xl text-5xl font-black leading-[1.04] tracking-tight sm:text-7xl">
             {d.hero.lines.map((line, i) => (
-              <span key={line} className={`block ${i === 0 ? "" : "text-brand"}`}>
+              <span key={line} className={`block ${i === 0 ? "" : "grad-text"}`}>
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted">{d.hero.subtitle}</p>
+          <p className="animate-rise-slow mt-6 max-w-2xl text-lg text-muted sm:text-xl">{d.hero.subtitle}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href={`/${locale}/quote`} className={primaryBtn}>
               {d.hero.ctaPrimary}
@@ -62,11 +62,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Two areas */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold tracking-tight">{d.areas.title}</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.areas.title}</h2>
         <p className="mt-3 max-w-2xl text-muted">{d.areas.intro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {[d.areas.websites, d.areas.automation].map((area) => (
-            <article key={area.title} className="rounded-2xl border border-line p-6">
+            <article key={area.title} className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
               <h3 className="text-xl font-semibold">{area.title}</h3>
               <p className="mt-2 text-muted">{area.text}</p>
               <ul className="mt-4 space-y-2 text-sm">
@@ -85,10 +85,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Benefits */}
       <section className="bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-bold tracking-tight">{d.benefits.title}</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.benefits.title}</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {d.benefits.items.map((b) => (
-              <li key={b.title} className="rounded-2xl bg-white p-6 shadow-sm">
+              <li key={b.title} className="glass rounded-2xl p-6">
                 <h3 className="font-semibold">{b.title}</h3>
                 <p className="mt-2 text-sm text-muted">{b.text}</p>
               </li>
@@ -99,11 +99,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Pricing models */}
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-bold tracking-tight">{d.models.title}</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.models.title}</h2>
         <p className="mt-3 max-w-2xl text-muted">{d.models.intro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           {[d.models.subscription, d.models.oneTime].map((m) => (
-            <article key={m.title} className="rounded-2xl border border-line p-6">
+            <article key={m.title} className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
               <h3 className="text-xl font-semibold">{m.title}</h3>
               <p className="mt-2 text-muted">{m.text}</p>
               <ul className="mt-4 space-y-2 text-sm">
@@ -155,10 +155,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* Process */}
       <section className="bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-bold tracking-tight">{d.process.title}</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.process.title}</h2>
           <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {d.process.steps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl bg-white p-6 shadow-sm">
+              <li key={s.title} className="glass rounded-2xl p-6">
                 <span className="text-sm font-bold text-brand">{i + 1}</span>
                 <h3 className="mt-2 font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm text-muted">{s.text}</p>
@@ -170,7 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-4 py-16">
-        <h2 className="text-3xl font-bold tracking-tight">{d.faq.title}</h2>
+        <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.faq.title}</h2>
         <div className="mt-6 divide-y divide-line border-y border-line">
           {d.faq.items.map((f) => (
             <details key={f.q} className="group py-4">
@@ -182,9 +182,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Call to action */}
-      <section id="quote" className="bg-brand text-white">
+      <section id="quote" className="bg-gradient-to-r from-[#1e3a8a] via-[#4338ca] to-[#6d28d9] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center">
-          <h2 className="text-3xl font-bold tracking-tight">{d.cta.title}</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{d.cta.title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-white/90">{d.cta.text}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             {wa ? (
@@ -192,7 +192,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 href={wa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3 font-semibold text-brand hover:bg-soft"
+                className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-[#4338ca] shadow-lg transition hover:bg-soft"
               >
                 {d.common.whatsapp}
               </a>
@@ -200,7 +200,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {siteConfig.contactEmail ? (
               <a
                 href={`mailto:${siteConfig.contactEmail}`}
-                className="inline-flex items-center justify-center rounded-lg border border-white px-6 py-3 font-semibold hover:bg-white/10"
+                className="inline-flex items-center justify-center rounded-full border border-white/70 px-6 py-3 font-semibold transition hover:bg-white/10"
               >
                 {siteConfig.contactEmail}
               </a>

@@ -28,14 +28,14 @@ export function ServicePage({ locale, path, content }: { locale: Locale; path: s
   const s = d.serviceDetail;
   return (
     <PageShell locale={locale} path={path}>
-      <section className="bg-soft">
+      <section className="hero-glow bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight">{content.title}</h1>
+          <h1 className="animate-rise max-w-3xl text-5xl font-black tracking-tight sm:text-6xl">{content.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{content.intro}</p>
           <div className="mt-8">
             <Link
               href={`/${locale}/quote`}
-              className="inline-flex rounded-lg bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark"
+              className="inline-flex rounded-full bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-7 py-3.5 font-semibold text-white shadow-[0_12px_38px_-10px_rgba(99,102,241,0.9)] transition hover:opacity-90"
             >
               {d.common.requestQuote}
             </Link>
@@ -45,11 +45,11 @@ export function ServicePage({ locale, path, content }: { locale: Locale; path: s
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-line p-6">
+          <article className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
             <h2 className="text-xl font-semibold">{s.whatTitle}</h2>
             <CheckList items={content.what} />
           </article>
-          <article className="rounded-2xl border border-line p-6">
+          <article className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
             <h2 className="text-xl font-semibold">{s.benefitsTitle}</h2>
             <CheckList items={content.benefits} />
           </article>
@@ -58,14 +58,14 @@ export function ServicePage({ locale, path, content }: { locale: Locale; path: s
         <h2 className="mt-14 text-2xl font-bold">{s.examplesTitle}</h2>
         <ul className="mt-6 grid gap-6 md:grid-cols-3">
           {content.examples.map((ex) => (
-            <li key={ex} className="rounded-2xl bg-soft p-6 text-sm text-muted">{ex}</li>
+            <li key={ex} className="glass rounded-2xl p-6 text-sm text-muted">{ex}</li>
           ))}
         </ul>
 
         <h2 className="mt-14 text-2xl font-bold">{s.processTitle}</h2>
         <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {d.process.steps.map((step, i) => (
-            <li key={step.title} className="rounded-2xl border border-line p-6">
+            <li key={step.title} className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
               <span className="text-sm font-bold text-brand">{i + 1}</span>
               <h3 className="mt-2 font-semibold">{step.title}</h3>
               <p className="mt-2 text-sm text-muted">{step.text}</p>

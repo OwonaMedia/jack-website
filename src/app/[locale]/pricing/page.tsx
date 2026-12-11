@@ -36,9 +36,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
   return (
     <PageShell locale={locale} path="/pricing">
-      <section className="bg-soft">
+      <section className="hero-glow bg-soft">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
+          <h1 className="animate-rise text-5xl font-black tracking-tight sm:text-6xl">{p.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{p.intro}</p>
         </div>
       </section>
@@ -57,17 +57,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border border-line p-6">
+          <article className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
             <h2 className="text-xl font-semibold">{p.customTitle}</h2>
             <p className="mt-2 text-muted">{p.customText}</p>
             <Link
               href={`/${locale}/quote`}
-              className="mt-4 inline-flex rounded-lg bg-brand px-5 py-2 font-semibold text-white hover:bg-brand-dark"
+              className="mt-4 inline-flex rounded-full bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#7c3aed] px-5 py-2.5 font-semibold text-white shadow-[0_8px_28px_-8px_rgba(99,102,241,0.9)] transition hover:opacity-90"
             >
               {d.common.requestQuote}
             </Link>
           </article>
-          <article className="rounded-2xl border border-line p-6">
+          <article className="glass rounded-2xl p-6 transition duration-300 hover:border-brand/50">
             <h2 className="text-xl font-semibold">{p.automationTitle}</h2>
             <p className="mt-2 text-muted">{p.automationText}</p>
             <ul className="mt-3 space-y-2 text-sm">

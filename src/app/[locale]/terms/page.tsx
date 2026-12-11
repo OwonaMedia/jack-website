@@ -19,9 +19,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <PageShell locale={locale} path="/terms">
       <section className="mx-auto max-w-3xl px-4 py-14">
-        <h1 className="text-4xl font-extrabold tracking-tight">{p.title}</h1>
+        <h1 className="text-5xl font-black tracking-tight">{p.title}</h1>
         <p className="mt-3 text-sm text-muted">{d.legal.lastUpdated}</p>
-        <p role="note" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <p role="note" className="mt-6 rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 text-sm text-amber-200">
           {d.legal.draftNotice}
         </p>
         {p.sections.map((s) => (
